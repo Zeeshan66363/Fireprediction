@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        input {
+            width: 40vw;
+            height: 5vh;
+        }
+
+        input::placeholder {
+            font-size: 15px;
+        }
+
+        div {
+            padding-top: 14px;
+            font-size: 20px;
+            color: black;
+        }
+        
+        div:hover{
+            color: blue;
+        }
+
+        .bot,select {
+            width: 12vw;
+            height: 5vh;
+            /* padding-left: 18px; */
+            text-align: center;
+            margin-left: 8px;
+        }
+
+
+        select:hover, input:hover{
+            border: 1px solid red;
+        }
+
+        .bot{
+            background-color: red;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 5px;
+            border: 1px solid black;
+        }
+        
+        .bot:hover{
+            background-color: aliceblue;
+            color: red;
+            border: 1px solid red;
+
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="font-size: 40px; color: rgb(170, 1, 1);">Machine Learning Predictions</h1>
+
+    <form action="{{ url_for('predict')}}" method="post">
+        <input type="text" name="Temperature" placeholder="Temperature" required="required"><br><br>
+        <input type="text" name="RH" placeholder="RH" required="required"><br><br>
+        <input type="text" name="Ws" placeholder="Ws" required="required"><br><br>
+        <input type="text" name="Rain" placeholder="Rain" required="required"><br><br>
+        <input type="text" name="FFMC" placeholder="FFMC" required="required"><br><br>
+        <input type="text" name="DMC" placeholder="DMC" required="required"><br><br>
+        <input type="text" name="ISI" placeholder="ISI" required="required"><br><br>
+        <!-- <input type="text" name="Classes" placeholder="Classes" required="required"><br><br> -->
+        <!-- <input type="text" name="Region" placeholder="Region" required="required"><br><br>-->
+        <select name="Classes" id="Classes">
+            <option value="0">Not Fired</option>
+            <option value="1">Fired</option>
+        </select>
+
+        <select name="Region" id="Region">
+            <option value="0">Region 0</option>
+            <option value="1">Region 1</option>
+        </select>
+
+        <button type="submit" class="bot">Predict</button>
+
+
+    </form>
+
+    <div>The FWI Prediction is {{results}}</div>
+</body>
+
+</html>
